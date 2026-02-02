@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vipula Property Selling - Premium Real Estate Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #F2B705;
+            --secondary-color: #2E7D32;
+            --accent-color: #0F0F0F;
+            --light-color: #FFFFFF;
+            --light-gray: #F8F8F8;
+            --dark-gray: #777777;
+            --dark-color: #1a1a1a;
+            --gradient: linear-gradient(135deg, #F2B705, #2E7D32);
+            --gold-gradient: linear-gradient(135deg, #F2B705, #F5D76E);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--accent-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(15, 15, 15, 0.95);
+            color: white;
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(242, 183, 5, 0.2);
+            margin: 0;
+        }
+
+        .header-scrolled {
+            padding: 12px 0;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+            background-color: rgba(15, 15, 15, 0.98);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            letter-spacing: -0.5px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .logo-img {
+            width: 130px;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            margin-top: 15px;
+        }
+
+        .logo-main {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--primary-color);
+            margin-top: 3px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            padding: 8px 0;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.4s ease;
+            border-radius: 2px;
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+            z-index: 1001;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--primary-color);
+        }
+
+        /* Enhanced Hero Section */
+        .hero {
+            position: relative;
+            color: white;
+            padding: 180px 0 150px;
+            text-align: center;
+            overflow: hidden;
+            height: 100vh;
+            min-height: 700px;
+            margin-top: 0;
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            transform: scale(1.1);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 1.5s ease-in-out, transform 8s ease-in-out;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.85), rgba(242, 183, 5, 0.25));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 900px;
+        }
+
+        .hero-text.active {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 750px;
+            margin: 40px auto 50px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+            font-weight: 300;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 25px rgba(242, 183, 5, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(242, 183, 5, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--accent-color);
+        }
+
+        /* Enhanced Slideshow Controls */
+        .slide-indicators {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 2;
+        }
+
+        .slide-indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-indicator::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: all 0.3s ease;
+        }
+
+        .slide-indicator.active {
+            transform: scale(1.2);
+        }
+
+        .slide-indicator.active::before {
+            left: 0;
+        }
+
+        /* Enhanced Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 1.5rem;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 40px;
+            height: 40px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            top: 10%;
+            left: 85%;
+            animation-delay: 1s;
+        }
+
+        .floating-element:nth-child(5) {
+            width: 50px;
+            height: 50px;
+            top: 75%;
+            left: 5%;
+            animation-delay: 3s;
+        }
+
+        /* Hero Content Badge */
+        .hero-badge {
+            display: inline-block;
+            background: var(--gradient);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 5px 15px rgba(242, 183, 5, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        /* Hero Features */
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .hero-feature:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .hero-feature i {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .hero-feature span {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 5px 15px rgba(242, 183, 5, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 5px 25px rgba(242, 183, 5, 0.5);
+            }
+
+            100% {
+                box-shadow: 0 5px 15px rgba(242, 183, 5, 0.3);
+            }
+        }
+
+        /* Services Section */
+        .services {
+            padding: 120px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            font-weight: 800;
+            color: var(--accent-color);
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .section-title p {
+            color: var(--dark-gray);
+            max-width: 650px;
+            margin: 35px auto 0;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .service-card {
+            background-color: var(--light-color);
+            border-radius: 15px;
+            padding: 45px 35px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .service-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: var(--gradient);
+            transition: all 0.5s ease;
+            z-index: -1;
+            opacity: 0;
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px);
+            color: white;
+            box-shadow: 0 20px 50px rgba(242, 183, 5, 0.2);
+        }
+
+        .service-card:hover .service-icon {
+            color: white;
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .service-card:hover h3,
+        .service-card:hover p {
+            color: white;
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            transition: all 0.5s ease;
+        }
+
+        .service-card h3 {
+            margin-bottom: 22px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            transition: color 0.5s ease;
+        }
+
+        .service-card p {
+            color: var(--dark-gray);
+            transition: color 0.5s ease;
+            line-height: 1.7;
+        }
+
+        /* Featured Properties */
+        .featured-properties {
+            padding: 120px 0;
+            background-color: var(--light-gray);
+            position: relative;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .property-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            transition: all 0.5s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .property-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .property-img {
+            height: 240px;
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            color: var(--accent-color);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-card:hover .property-img {
+            transform: scale(1.08);
+        }
+
+        .property-info {
+            padding: 30px;
+        }
+
+        .property-info h3 {
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .property-location {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .property-location i {
+            margin-right: 8px;
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .property-detail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark-gray);
+        }
+
+        .price {
+            color: var(--secondary-color);
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .property-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-small {
+            padding: 12px 25px;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            box-shadow: none;
+        }
+
+        .btn-outline-dark:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* About Section */
+        .about {
+            padding: 120px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3.2rem;
+            margin-bottom: 30px;
+            font-weight: 800;
+            position: relative;
+            color: var(--accent-color);
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .about-text.animate h2 {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .about-text p {
+            margin-bottom: 28px;
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .about-text.animate p {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .about-stats {
+            display: flex;
+            margin-top: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .about-text.animate .about-stats {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease 0.4s;
+        }
+
+        .stat {
+            margin-right: 50px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-text {
+            font-size: 1rem;
+            color: var(--dark-gray);
+            margin-top: 8px;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+            height: 500px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .about-image.animate {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.1), rgba(242, 183, 5, 0.1));
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 100px 0;
+            background: var(--gradient);
+            position: relative;
+            color: white;
+        }
+
+        .stats .section-title h2 {
+            color: white;
+        }
+
+        .stats .section-title h2::after {
+            background: white;
+        }
+
+        .stats .section-title p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 50px 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.5s ease;
+            z-index: 0;
+            opacity: 0;
+        }
+
+        .stat-card:hover::before {
+            height: 100%;
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+
+        .stat-card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card .number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: block;
+            color: white;
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card .label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 120px 0;
+            background-color: var(--light-gray);
+            position: relative;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            position: relative;
+            color: var(--accent-color);
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .contact-info.animate h3 {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+
+        .contact-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 70px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+
+        .contact-details {
+            margin-bottom: 50px;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        .contact-info.animate .contact-detail {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        .contact-detail i {
+            margin-right: 18px;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-top: 5px;
+        }
+
+        .contact-detail p {
+            color: var(--dark-gray);
+            font-size: 1.05rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 18px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .contact-info.animate .social-links {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease 0.4s;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(242, 183, 5, 0.2);
+        }
+
+        .social-links a:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(242, 183, 5, 0.3);
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .contact-form.animate {
+            opacity: 1;
+            transform: translateX(0);
+            transition: all 0.8s ease;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.1);
+        }
+
+        .contact-form textarea {
+            height: 160px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 80px 0 25px;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .footer-column p {
+            color: #ccc;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 1.05rem;
+        }
+
+        .footer-column ul li a i {
+            margin-right: 12px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .footer-column ul li a:hover i {
+            transform: scale(1.2);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 35px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(242, 183, 5, 0.3);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(242, 183, 5, 0.4);
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .vp-loader {
+            width: 120px;
+            height: 120px;
+            position: relative;
+        }
+
+        .vp-logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+
+        .vp-logo span {
+            color: var(--secondary-color);
+        }
+
+        .loader-ring {
+            width: 120px;
+            height: 120px;
+            border: 5px solid rgba(242, 183, 5, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1.5s linear infinite;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .loader-ring:nth-child(2) {
+            width: 100px;
+            height: 100px;
+            top: 10px;
+            left: 10px;
+            border: 5px solid rgba(46, 125, 50, 0.2);
+            border-top-color: var(--secondary-color);
+            animation: spin 1s linear infinite reverse;
+        }
+
+        .loader-ring:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            top: 20px;
+            left: 20px;
+            border: 5px solid rgba(15, 15, 15, 0.1);
+            border-top-color: var(--accent-color);
+            animation: spin 0.5s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .about-content,
+            .contact-container {
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 992px) {
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image {
+                order: -1;
+                height: 400px;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.8rem;
+            }
+
+            .hero-features {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: var(--gradient);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 20px 0;
+                text-align: center;
+                z-index: 999;
+                transition: all 0.5s ease;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 20px 0;
+            }
+
+            nav ul li a {
+                font-size: 1.3rem;
+                padding: 12px 25px;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero {
+                padding: 150px 0 120px;
+                height: auto;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .hero-features {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .about-stats {
+                flex-direction: column;
+            }
+
+            .stat {
+                margin-right: 0;
+                margin-bottom: 25px;
+            }
+
+            .contact-form {
+                padding: 35px;
+            }
+
+            .footer-content {
+                gap: 40px;
+            }
+
+            .slide-indicators {
+                bottom: 25px;
+            }
+
+            .logo-img {
+                height: 40px;
+            }
+
+            .logo-main {
+                font-size: 1.5rem;
+            }
+
+            .logo-sub {
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 8px 20px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .services-grid,
+            .properties-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card,
+            .property-card,
+            .stat-card {
+                padding: 35px 25px;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+
+            .floating-element {
+                display: none;
+            }
+
+            .logo-img {
+                height: 35px;
+                margin-right: 10px;
+            }
+
+            .logo-main {
+                font-size: 1.3rem;
+            }
+
+            .logo-sub {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="vp-loader">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="vp-logo">VP<span>S</span></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="img/logo-rm-bg.png" alt="VIPULA Property Selling Logo" class="logo-img">
+                <div class="logo-text">
+                    <span class="logo-main">VIPULA</span>
+                    <span class="logo-sub">Property Selling</span>
+                </div>
+            </a>
+            <nav>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#properties">Properties</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <!-- <li><a href="#admin">← Admin Dashboard</a></li> -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Enhanced Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-slideshow">
+            <div class="hero-slide active" style="background-image: url('img/hero1.jpg')">
+            </div>
+            <div class="hero-slide"
+                style="background-image: url('https://plus.unsplash.com/premium_photo-1723796227147-2596990c2e30?q=80&w=2042&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')">
+            </div>
+            <div class="hero-slide"
+                style="background-image: url('https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')">
+            </div>
+            <div class="hero-slide"
+                style="background-image: url('img/hero2.jpg')">
+            </div>
+        </div>
+
+        <div class="slide-indicators">
+            <div class="slide-indicator active" data-slide="0"></div>
+            <div class="slide-indicator" data-slide="1"></div>
+            <div class="slide-indicator" data-slide="2"></div>
+            <div class="slide-indicator" data-slide="3"></div>
+        </div>
+
+        <div class="floating-elements">
+            <div class="floating-element"><i class="fas fa-home"></i></div>
+            <div class="floating-element"><i class="fas fa-building"></i></div>
+            <div class="floating-element"><i class="fas fa-key"></i></div>
+            <div class="floating-element"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="floating-element"><i class="fas fa-handshake"></i></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-content-container">
+                <!-- Slide 1 Content - Premium Real Estate Solutions -->
+                <div class="hero-text active" data-slide="0">
+                    <div class="hero-badge">Trusted Since 2005</div>
+                    <h1>Premium Real Estate Solutions</h1>
+                    <p>Your trusted partner for finding the perfect property. Experience the future of real estate with
+                        VIPULA Property Selling.</p>
+                    <div class="hero-buttons">
+                        <a href="#properties" class="btn">Explore Properties</a>
+                        <a href="#services" class="btn btn-outline">Our Services</a>
+                    </div>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Certified Agents</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-search"></i>
+                            <span>Property Search</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-award"></i>
+                            <span>Quality Guarantee</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 Content - Luxury Properties -->
+                <div class="hero-text" data-slide="1">
+                    <div style="margin-right: 20px;" class="hero-badge">Luxury & Comfort</div>
+                    <h1>Luxury Properties</h1>
+                    <p>Discover our exclusive collection of luxury homes and apartments designed for your comfort and
+                        prestige.</p>
+                    <div class="hero-buttons">
+                        <a href="#properties" class="btn">View Properties</a>
+                        <a href="#contact" class="btn btn-outline">Get Consultation</a>
+                    </div>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <i class="fas fa-swimming-pool"></i>
+                            <span>Luxury Amenities</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Quality Assurance</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-headset"></i>
+                            <span>24/7 Support</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 Content - Commercial Properties -->
+                <div class="hero-text" data-slide="2">
+                    <div class="hero-badge">Prime Locations</div>
+                    <h1>Commercial Properties</h1>
+                    <p>Prime commercial properties in strategic locations for your business growth and investment
+                        success.</p>
+                    <div class="hero-buttons">
+                        <a href="#properties" class="btn">Commercial Listings</a>
+                        <a href="#contact" class="btn btn-outline">Investment Advice</a>
+                    </div>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <i class="fas fa-chart-line"></i>
+                            <span>High ROI</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Prime Locations</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-handshake"></i>
+                            <span>Easy Transactions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 Content - Professional Real Estate Services -->
+                <div class="hero-text" data-slide="3">
+                    <div class="hero-badge">Comprehensive Solutions</div>
+                    <h1>Professional Real Estate Services</h1>
+                    <p>Comprehensive real estate solutions from property valuation to legal documentation. We've got you
+                        covered 24/7.</p>
+                    <div class="hero-buttons">
+                        <a href="#services" class="btn">Our Services</a>
+                        <a href="#contact" class="btn btn-outline">Free Consultation</a>
+                    </div>
+                    <div class="hero-features">
+                        <div class="hero-feature">
+                            <i class="fas fa-file-contract"></i>
+                            <span>Legal Support</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-balance-scale"></i>
+                            <span>Property Valuation</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-user-tie"></i>
+                            <span>Expert Agents</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>We offer comprehensive real estate solutions tailored to meet your specific needs with expertise and
+                    precision.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>Property Sales</h3>
+                    <p>Comprehensive property buying and selling services with market analysis and strategic pricing for
+                        optimal results.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Property Consultation</h3>
+                    <p>Expert advice on property investment, market trends, and valuation to help you make informed
+                        decisions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-file-contract"></i></div>
+                    <h3>Legal Documentation</h3>
+                    <p>Complete legal support including title verification, contract preparation, and property
+                        registration services.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-search-dollar"></i></div>
+                    <h3>Property Valuation</h3>
+                    <p>Professional property valuation services using market data and assessment techniques for accurate
+                        pricing.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-building"></i></div>
+                    <h3>Commercial Properties</h3>
+                    <p>Specialized services for commercial real estate including offices, retail spaces, and industrial
+                        properties.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-key"></i></div>
+                    <h3>Rental Management</h3>
+                    <p>Comprehensive rental property management services including tenant screening and maintenance
+                        coordination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="featured-properties" id="properties">
+        <div class="container">
+            <div class="section-title">
+                <h2>Featured Properties</h2>
+                <p>Discover our latest collection of premium residential and commercial properties</p>
+            </div>
+            <div class="properties-grid">
+                <div class="property-card">
+                    <div class="property-badge">New</div>
+                    <div class="property-img"><i class="fas fa-home"></i></div>
+                    <div class="property-info">
+                        <h3>Luxury Villa - Colombo 7</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Colombo 7, Sri Lanka</div>
+                        <div class="property-details">
+                            <div class="property-detail"><i class="fas fa-bed"></i> 5 Bed</div>
+                            <div class="property-detail"><i class="fas fa-bath"></i> 4 Bath</div>
+                            <div class="property-detail"><i class="fas fa-ruler-combined"></i> 4500 sq.ft</div>
+                        </div>
+                        <span class="price">Rs. 250 Million</span>
+                        <div class="property-actions">
+                            <a href="#" class="btn btn-small">View Details</a>
+                            <a href="#" class="btn btn-small btn-outline-dark"><i class="fas fa-phone-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <div class="property-badge">Popular</div>
+                    <div class="property-img"><i class="fas fa-building"></i></div>
+                    <div class="property-info">
+                        <h3>Commercial Space - Kandy</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Kandy City Center</div>
+                        <div class="property-details">
+                            <div class="property-detail"><i class="fas fa-door-open"></i> 8 Rooms</div>
+                            <div class="property-detail"><i class="fas fa-parking"></i> Parking</div>
+                            <div class="property-detail"><i class="fas fa-ruler-combined"></i> 3000 sq.ft</div>
+                        </div>
+                        <span class="price">Rs. 180 Million</span>
+                        <div class="property-actions">
+                            <a href="#" class="btn btn-small">View Details</a>
+                            <a href="#" class="btn btn-small btn-outline-dark"><i class="fas fa-phone-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <div class="property-img"><i class="fas fa-city"></i></div>
+                    <div class="property-info">
+                        <h3>Apartment - Colombo 3</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Colombo 3, Sri Lanka</div>
+                        <div class="property-details">
+                            <div class="property-detail"><i class="fas fa-bed"></i> 3 Bed</div>
+                            <div class="property-detail"><i class="fas fa-bath"></i> 2 Bath</div>
+                            <div class="property-detail"><i class="fas fa-ruler-combined"></i> 1500 sq.ft</div>
+                        </div>
+                        <span class="price">Rs. 85 Million</span>
+                        <div class="property-actions">
+                            <a href="#" class="btn btn-small">View Details</a>
+                            <a href="#" class="btn btn-small btn-outline-dark"><i class="fas fa-phone-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <div class="property-badge">Sale</div>
+                    <div class="property-img"><i class="fas fa-warehouse"></i></div>
+                    <div class="property-info">
+                        <h3>Industrial Land - Horana</h3>
+                        <div class="property-location"><i class="fas fa-map-marker-alt"></i> Horana Export Zone</div>
+                        <div class="property-details">
+                            <div class="property-detail"><i class="fas fa-border-all"></i> 5 Acres</div>
+                            <div class="property-detail"><i class="fas fa-road"></i> Main Road</div>
+                            <div class="property-detail"><i class="fas fa-tint"></i> Water</div>
+                        </div>
+                        <span class="price">Rs. 120 Million</span>
+                        <div class="property-actions">
+                            <a href="#" class="btn btn-small">View Details</a>
+                            <a href="#" class="btn btn-small btn-outline-dark"><i class="fas fa-phone-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About VIPULA Property Selling</h2>
+                    <p>Founded in 2005, VIPULA Property Selling has established itself as a premier real estate service
+                        provider, serving thousands of satisfied clients across Sri Lanka. Our commitment to excellence
+                        and customer satisfaction has made us a trusted name in the industry.</p>
+                    <p>We specialize in comprehensive real estate services including property sales, consultations,
+                        valuations, and legal documentation for both residential and commercial clients. Our team of
+                        certified agents is dedicated to helping you find the perfect property with precision and
+                        efficiency.</p>
+                    <p>At VIPULA Property Selling, we prioritize building lasting relationships with our clients through
+                        transparent communication, fair pricing, and reliable support that exceeds expectations.</p>
+                    <a href="#contact" class="btn">Get In Touch</a>
+
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-text">Years Experience</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">3,500+</span>
+                            <span class="stat-text">Happy Clients</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-text">Customer Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    VIPULA Property Office
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Achievements</h2>
+                <p>We take pride in our accomplishments and the trust our clients have placed in us</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-award"></i>
+                    <span class="number" data-count="15">0</span>
+                    <span class="label">Years of Excellence</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <span class="number" data-count="3500">0</span>
+                    <span class="label">Satisfied Clients</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-home"></i>
+                    <span class="number" data-count="1200">0</span>
+                    <span class="label">Properties Sold</span>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-handshake"></i>
+                    <span class="number" data-count="98">0</span>
+                    <span class="label">Client Satisfaction %</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us for all your real estate needs and inquiries</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Visit Our Office</h3>
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <p>123 Property Street, Colombo 07, Sri Lanka</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-phone-alt"></i>
+                            <p>+94 11 345 6789 / +94 77 234 5678</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-envelope"></i>
+                            <p>info@vipulaproperty.lk<br>sales@vipulaproperty.lk</p>
+                        </div>
+                        <div class="contact-detail">
+                            <i class="fas fa-clock"></i>
+                            <p>Monday - Saturday: 8:00 AM - 8:00 PM<br>Sunday: 10:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Your Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <select required>
+                                <option value="" disabled selected>Service Interested In</option>
+                                <option value="buy">Buying Property</option>
+                                <option value="sell">Selling Property</option>
+                                <option value="rent">Renting Property</option>
+                                <option value="valuation">Property Valuation</option>
+                                <option value="consultation">Consultation</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>VIPULA Property Selling</h3>
+                    <p>Your trusted partner for premium real estate solutions since 2005. We deliver quality service,
+                        expert advice, and unparalleled customer support.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#properties"><i class="fas fa-chevron-right"></i> Properties</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Property Sales</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Property Consultation</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Legal Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Property Valuation</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Rental Management</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Property Street, Colombo 07</li>
+                        <li><i class="fas fa-phone-alt"></i> +94 11 345 6789</li>
+                        <li><i class="fas fa-envelope"></i> info@vipulaproperty.lk</li>
+                        <li><i class="fas fa-clock"></i> Mon-Sat: 8AM-8PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2026 VIPULA Property Selling. All Rights Reserved. | Designed By CTSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', function () {
+            const loading = document.getElementById('loading');
+            setTimeout(() => {
+                loading.classList.add('hidden');
+            }, 1500);
+        });
+
+        // Enhanced Slideshow functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const slides = document.querySelectorAll('.hero-slide');
+            const texts = document.querySelectorAll('.hero-text');
+            const indicators = document.querySelectorAll('.slide-indicator');
+            let currentSlide = 0;
+            let slideInterval;
+            let isSlideshowRunning = false;
+
+            // Function to show a specific slide
+            function showSlide(index) {
+                // Remove active class from all slides, texts and indicators
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                texts.forEach(text => text.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+
+                // Add active class to current slide, text and indicator
+                slides[index].classList.add('active');
+                texts[index].classList.add('active');
+                indicators[index].classList.add('active');
+
+                currentSlide = index;
+            }
+
+            // Function to go to next slide
+            function nextSlide() {
+                let nextIndex = (currentSlide + 1) % slides.length;
+                showSlide(nextIndex);
+            }
+
+            // Function to go to previous slide
+            function prevSlide() {
+                let prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(prevIndex);
+            }
+
+            // Start automatic slideshow
+            function startSlideshow() {
+                if (!isSlideshowRunning) {
+                    slideInterval = setInterval(nextSlide, 4000); // Change slide every 5 seconds
+                    isSlideshowRunning = true;
+                }
+            }
+
+            // Stop automatic slideshow
+            function stopSlideshow() {
+                if (isSlideshowRunning) {
+                    clearInterval(slideInterval);
+                    isSlideshowRunning = false;
+                }
+            }
+
+            // Restart slideshow after a delay
+            function restartSlideshow() {
+                stopSlideshow();
+                setTimeout(startSlideshow, 3000); // Restart after 3 seconds
+            }
+
+            // Event listeners for indicators
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function () {
+                    const slideIndex = parseInt(this.getAttribute('data-slide'));
+                    showSlide(slideIndex);
+                    restartSlideshow(); // Restart after manual change
+                });
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') {
+                    prevSlide();
+                    restartSlideshow();
+                } else if (e.key === 'ArrowRight') {
+                    nextSlide();
+                    restartSlideshow();
+                }
+            });
+
+            // Pause slideshow when hovering over hero section (optional)
+            const heroSection = document.querySelector('.hero');
+            heroSection.addEventListener('mouseenter', stopSlideshow);
+            heroSection.addEventListener('mouseleave', startSlideshow);
+
+            // Initialize slideshow
+            showSlide(0); // Show first slide
+            startSlideshow(); // Start automatic slideshow
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function () {
+            document.querySelector('nav ul').classList.toggle('show');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function () {
+            const header = document.getElementById('header');
+            const scrollToTop = document.getElementById('scrollToTop');
+
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                scrollToTop.classList.add('active');
+            } else {
+                scrollToTop.classList.remove('active');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+
+                    // Close mobile menu if open
+                    document.querySelector('nav ul').classList.remove('show');
+                    document.querySelector('.mobile-menu-btn i').classList.remove('fa-times');
+                    document.querySelector('.mobile-menu-btn i').classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Scroll to top functionality
+        document.getElementById('scrollToTop').addEventListener('click', function () {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Add active class to navigation links based on scroll position
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll animation for elements
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.service-card, .property-card, .about-text, .about-image, .contact-info, .contact-form, .stat-card');
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animate');
+                }
+            });
+        }
+
+        // Initial check on page load
+        window.addEventListener('load', animateOnScroll);
+
+        // Check on scroll
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Number counting animation
+        function animateNumbers() {
+            const numberElements = document.querySelectorAll('.number');
+
+            numberElements.forEach(element => {
+                const target = parseInt(element.getAttribute('data-count'));
+                const duration = 2000; // 2 seconds
+                const step = target / (duration / 16); // 60fps
+                let current = 0;
+
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+
+                    if (target >= 1000) {
+                        // Format numbers with commas
+                        element.textContent = Math.floor(current).toLocaleString();
+                    } else {
+                        element.textContent = Math.floor(current);
+                    }
+                }, 16);
+            });
+        }
+
+        // Initialize number animation when stats section is in view
+        const statsSection = document.querySelector('.stats');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(statsSection);
+    </script>
+</body>
+
+</html>
